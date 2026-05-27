@@ -1,0 +1,235 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #1a1a2e;
+  color: #fff;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+#wrap {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 16px 0 40px;
+}
+
+#topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+#game-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#lives-row {
+  display: flex;
+  gap: 6px;
+}
+
+#lives-row div {
+  width: 22px;
+  height: 22px;
+}
+
+#meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+#meta-row label {
+  font-size: 13px;
+  color: #aaa;
+}
+
+#meta-row input[type=range] {
+  width: 110px;
+  accent-color: #7f77dd;
+}
+
+#size-label {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 28px;
+}
+
+button {
+  padding: 8px 18px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #252535;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover { background: #31314a; }
+
+#btn-new { margin-left: auto; }
+
+#status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #252535;
+  border: 1px solid #444;
+  margin-bottom: 14px;
+  min-height: 42px;
+}
+
+#status-icon { flex-shrink: 0; }
+
+#status-text {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* status types */
+#status-bar.ok   { background: #1a2e1a; border-color: #3b6d11; }
+#status-bar.ok   #status-text { color: #c0dd97; }
+#status-bar.fail { background: #2e1a1a; border-color: #a32d2d; }
+#status-bar.fail #status-text { color: #f7c1c1; }
+#status-bar.warn { background: #2e261a; border-color: #854f0b; }
+#status-bar.warn #status-text { color: #fac775; }
+
+#board-wrap {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+#col-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 2px 0;
+}
+
+.axis-lbl {
+  font-size: 11px;
+  color: #666;
+  text-align: center;
+  line-height: 1;
+}
+
+#chess-board {
+  display: inline-grid;
+  border: 1px solid #555;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#row-axis {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 4px;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: filter 0.1s;
+  position: relative;
+}
+
+.cell.light { background: #f0d9b5; }
+.cell.dark  { background: #b58863; }
+
+.cell:hover:not(.no-click) { filter: brightness(1.08); }
+
+.cell.conflict-flash { background: #f7c1c1 !important; }
+.cell.solution-show  { background: #c0dd97 !important; }
+.cell.no-click       { cursor: default; }
+
+.queen-svg {
+  width: 68%;
+  height: 68%;
+  pointer-events: none;
+}
+
+#overlay {
+  border-radius: 12px;
+  background: #252535;
+  border: 1px solid #555;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+#overlay h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+#overlay p {
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 16px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#bottom-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+#scoreboard {
+  border-top: 1px solid #333;
+  padding-top: 16px;
+}
+
+#score-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #aaa;
+  margin-bottom: 10px;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #252535;
+  border: 1px solid #333;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.score-num    { font-size: 12px; color: #555; min-width: 20px; }
+.score-size   { color: #aaa; }
+.score-detail { color: #aaa; margin-left: auto; }
+
+.score-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.badge-win  { background: #eaf3de; color: #27500a; }
+.badge-fail { background: #fcebeb; color: #791f1f; }
+
+.no-scores { font-size: 13px; color: #555; }

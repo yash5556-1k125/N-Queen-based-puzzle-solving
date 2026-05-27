@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N-Queens Game</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <div id="wrap">
+
+    <!-- Top bar -->
+    <div id="topbar">
+      <div id="game-title">N-Queens — Chess Puzzle</div>
+      <div id="lives-row"></div>
+    </div>
+
+    <!-- Controls -->
+    <div id="meta-row">
+      <label for="slider">Board size</label>
+      <input type="range" id="slider" min="4" max="8" value="6" step="1" />
+      <span id="size-label">6×6</span>
+      <button id="btn-new" onclick="newGame()">New game</button>
+    </div>
+
+    <!-- Status bar -->
+    <div id="status-bar">
+      <span id="status-icon"></span>
+      <span id="status-text">Place all queens so none attack each other. One wrong click = one life lost!</span>
+    </div>
+
+    <!-- Chess board -->
+    <div id="board-wrap">
+      <div id="col-axis"></div>
+      <div id="board-col">
+        <div id="chess-board"></div>
+        <div id="row-axis"></div>
+      </div>
+    </div>
+
+    <!-- Result overlay (shown on win / fail) -->
+    <div id="overlay" style="display:none;"></div>
+
+    <!-- Buttons -->
+    <div id="bottom-row">
+      <button onclick="showAnswer()">Show answer</button>
+    </div>
+
+    <!-- Scoreboard -->
+    <div id="scoreboard">
+      <div id="score-title">Scoreboard</div>
+      <div id="score-list">
+        <div class="no-scores">No games yet.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
